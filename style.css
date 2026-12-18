@@ -404,12 +404,14 @@ footer {
 
 .polaroid-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
     margin-top: 12px;
+    width: 100%;
 }
 
 .polaroid {
+    min-width: 0;
     background: #f6f1ff;
     color: #1a072e;
     padding: 8px 8px 14px;
@@ -432,6 +434,7 @@ footer {
     font-weight: 800;
     font-size: 0.78rem;
     letter-spacing: 0.3px;
+    overflow-wrap: anywhere;
 }
 
 .tilt-left {
@@ -444,4 +447,24 @@ footer {
 
 .polaroid:hover {
     transform: rotate(0deg) scale(1.03);
+}
+
+@media (max-width: 540px) {
+    .section {
+        padding: 20px 14px;
+    }
+
+    .polaroid-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .polaroid img {
+        height: 210px;
+    }
+
+    .tilt-left,
+    .tilt-right {
+        transform: none;
+    }
 }
