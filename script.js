@@ -1,8 +1,31 @@
+// 0. WEJŚCIE SEKCJI PRZY SCROLLOWANIU (bez tego sekcje mają opacity: 0!)
+const sections = document.querySelectorAll('.section');
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.08 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+} else {
+    sections.forEach((section) => section.classList.add('is-visible'));
+}
+
+// 1. OBRACANIE KARTY NBA
 const nbaCard = document.getElementById('nbaCard');
 nbaCard.addEventListener('click', () => {
     nbaCard.classList.toggle('flipped');
 });
 
+// 2. ASTRA CAR AUDIO (PLAYLISTA + PRZYCISK DO YOUTUBE)
 const trackButtons = document.querySelectorAll('.track-btn');
 const trackTitle = document.getElementById('trackTitle');
 const ytLink = document.getElementById('ytLink');
@@ -16,14 +39,15 @@ trackButtons.forEach(btn => {
     });
 });
 
+// 3. GENERATOR WRÓŻB NA 2027
 const fortunes = [
-    "🚗 Zero mandatów i zawsze wolne miejsce parkingowe dla Twojej Corsy!",
+    "🚗 Zero mandatów i zawsze wolne miejsce parkingowe dla Twojej Astry!",
     "🏀 W 2027 Twoja skuteczność rzutów za 3 punkty przebije rekordy NBA.",
     "🐱 Spotkasz na swojej drodze wyjątkowo przyjaznego kota, który da się pogłaskać.",
     "🎧 Bilet w pierwszym rzędzie na koncert White'a2115 albo Tymka już na Ciebie czeka!",
-    "🔥 W trasie Corsą wjedzie pełny skład 2115 – łącznie z Bedoesem na głośnikach.",
+    "🔥 W trasie Astrą wjedzie pełny skład 2115 – łącznie z Bedoesem na głośnikach.",
     "💜💛 Lakersi zdobędą mistrzostwo, a Ty zgarniesz najlepszy koszykarski merch!",
-    "⛽ Paliwo do Corsy magicznie będzie wolniej schodzić podczas nocnych przejażdżek."
+    "⛽ Paliwo do Astry magicznie będzie wolniej schodzić podczas nocnych przejażdżek."
 ];
 
 const fortuneBtn = document.getElementById('fortuneBtn');
@@ -32,8 +56,12 @@ const fortuneResult = document.getElementById('fortuneResult');
 fortuneBtn.addEventListener('click', () => {
     const randomIndex = Math.floor(Math.random() * fortunes.length);
     fortuneResult.textContent = fortunes[randomIndex];
+    fortuneResult.classList.remove('is-animating');
+    void fortuneResult.offsetWidth;
+    fortuneResult.classList.add('is-animating');
 });
 
+// 4. MINI-GIERKA: KOCI RZUT DO KOSZA
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const scoreEl = document.getElementById('score');
@@ -88,7 +116,7 @@ function update() {
 
     if (ball.isShooting) {
         ball.y += ball.vy;
-        ball.vy += 0.25; 
+        ball.vy += 0.25;
 
         if (
             ball.vy > 0 &&
