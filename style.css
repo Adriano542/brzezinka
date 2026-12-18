@@ -1,0 +1,447 @@
+:root {
+    --lakers-purple: #552583;
+    --lakers-dark: #2a1045;
+    --lakers-gold: #FDB927;
+    --text-light: #ffffff;
+    --card-bg: #1e0b33;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, var(--lakers-dark) 0%, #12061f 100%);
+    color: var(--text-light);
+    line-height: 1.6;
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+/* NAGŁÓWEK */
+.hero {
+    padding: 50px 20px 30px;
+    background: radial-gradient(circle at top, var(--lakers-purple), transparent 70%);
+}
+
+.badge {
+    display: inline-block;
+    background: var(--lakers-gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.gold {
+    color: var(--lakers-gold);
+}
+
+.subtitle {
+    max-width: 500px;
+    margin: 0 auto;
+    color: #d6c8e8;
+    font-size: 0.95rem;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    margin-top: 45px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(253, 185, 39, 0.25);
+    border-radius: 16px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+    font-family: 'Anton', sans-serif;
+    color: var(--lakers-gold);
+    letter-spacing: 1px;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #b5a3cc;
+    margin-bottom: 20px;
+}
+
+/* KARTA NBA 3D */
+.card-container {
+    width: 280px;
+    height: 390px;
+    margin: 0 auto;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.card-container.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    border: 4px solid var(--lakers-gold);
+    background: linear-gradient(160deg, var(--lakers-purple), #1a072e);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, #1a072e, var(--lakers-purple));
+    text-align: left;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 1.2rem;
+    color: var(--lakers-gold);
+}
+
+.jersey-num {
+    font-size: 2rem;
+}
+
+.player-avatar {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    background: rgba(253, 185, 39, 0.15);
+    border: 3px solid var(--lakers-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+}
+
+.player-info h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.position {
+    font-size: 0.85rem;
+    color: var(--lakers-gold);
+    font-weight: 600;
+}
+
+.card-footer {
+    background: var(--lakers-gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.card-back h3 {
+    font-family: 'Anton', sans-serif;
+    color: var(--lakers-gold);
+    text-align: center;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(253, 185, 39, 0.3);
+    padding-bottom: 8px;
+}
+
+.stats-list {
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.stats-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+
+.stats-list strong {
+    color: var(--lakers-gold);
+}
+
+.scouting-report {
+    font-size: 0.8rem;
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 8px;
+    color: #e2d8f0;
+}
+
+/* GIERKA CANVAS */
+.game-wrapper {
+    margin-top: 15px;
+}
+
+.score-board {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--lakers-gold);
+    margin-bottom: 10px;
+}
+
+canvas {
+    background: #160926;
+    border: 2px solid var(--lakers-gold);
+    border-radius: 12px;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.wish-box {
+    margin-top: 15px;
+    background: var(--lakers-gold);
+    color: #000;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    animation: popIn 0.4s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+/* RADIO / MUZYKA + ZDJĘCIE AUTA */
+.radio-box {
+    margin-top: 15px;
+}
+
+.car-photo-frame {
+    position: relative;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(253, 185, 39, 0.5);
+    max-height: 210px;
+}
+
+.car-photo-frame img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(18, 6, 31, 0.85);
+    color: var(--lakers-gold);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+}
+
+.radio-screen {
+    background: #0b0314;
+    border: 2px solid var(--lakers-purple);
+    padding: 12px;
+    border-radius: 8px;
+    font-family: monospace;
+    color: var(--lakers-gold);
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.rec-dot {
+    color: #ff3b3b;
+    animation: blink 1.2s infinite;
+}
+
+.playlist-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.track-btn {
+    background: rgba(85, 37, 131, 0.5);
+    border: 1px solid var(--lakers-purple);
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.track-btn:hover, .track-btn.active {
+    background: var(--lakers-purple);
+    border-color: var(--lakers-gold);
+}
+
+.play-yt-btn, .main-btn {
+    display: inline-block;
+    background: var(--lakers-gold);
+    color: #000;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.2s;
+}
+
+.play-yt-btn:hover, .main-btn:hover {
+    transform: scale(1.05);
+}
+
+/* WRÓŻBY */
+.fortune-box {
+    margin-top: 18px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--lakers-gold);
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GALERIA KOTÓW */
+.cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.cat-card {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(253, 185, 39, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.cat-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.cat-card figcaption {
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #f3ebff;
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #8f7ba8;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.polaroid {
+    background: #f6f1ff;
+    color: #1a072e;
+    padding: 8px 8px 14px;
+    border-radius: 6px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 4px;
+    display: block;
+}
+
+.polaroid figcaption {
+    margin-top: 8px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.3px;
+}
+
+.tilt-left {
+    transform: rotate(-2deg);
+}
+
+.tilt-right {
+    transform: rotate(2deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.03);
+}

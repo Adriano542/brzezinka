@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakers Edition | OLA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="badge">Edycja Specjalna</div>
+        <!-- TUTAJ WPISZ IMIĘ KOLEŻANKI ZAMIAST [IMIĘ] -->
+        <h1>Siema, <span class="gold">OLA</span>!</h1>
+        <p class="subtitle">No elo elo, to prezent dla Oli</p>
+    </header>
+
+    <main class="container">
+
+        <!-- SEKCJA 1: INTERAKTYWNA KARTA NBA -->
+        <section class="section card-section">
+            <h2>Twój Profil MVP</h2>
+            <p class="hint">(Kliknij kartę, żeby ją obrócić)</p>
+
+            <div class="card-container" id="nbaCard">
+                <div class="card-inner">
+                    <!-- PRZÓD KARTY -->
+                    <div class="card-front">
+                        <div class="card-top">
+                            <span class="team">LOS ANGELES LAKERS</span>
+                            <span class="jersey-num">#8</span>
+                        </div>
+                        <div class="player-avatar">
+                            <img src="ola1.jpeg" alt="Nasza MVP">
+                        </div>
+                        <div class="player-info">
+                            <!-- TUTAJ WPISZ IMIĘ / KSYWKĘ -->
+                            <h3>JOLA KRAN</h3>
+                            <p class="position">Pozycja: Rozgrywająca & Kierowca Astry</p>
+                        </div>
+                        <div class="card-footer">ROOKIE OF THE YEAR • 2026</div>
+                    </div>
+
+                    <!-- TYŁ KARTY -->
+                    <div class="card-back">
+                        <h3>STATYSTYKI SEZONU</h3>
+                        <ul class="stats-list">
+                            <li><span>Prowadzenie Opla Astry:</span> <strong>99 / 100</strong></li>
+                            <li><span>Celność rzutów za 3 pkt:</span> <strong>96 / 100</strong></li>
+                            <li><span>Stylówka koszykarska:</span> <strong>98 / 100</strong></li>
+                            <li><span>Vibe przy 2115 i Tymku:</span> <strong>100 / 100</strong></li>
+                            <li><span>Miłość do kotów:</span> <strong>∞</strong></li>
+                        </ul>
+                        <p class="scouting-report">
+                            <strong>Raport skautów:</strong> Niezwykle groźna na parkiecie. Zawsze ma dobrą playliste w opelku i nigdy nie odmawia pogłaskania kota.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 2: MINI GIERKA - RZUT DO KOSZA -->
+        <section class="section game-section">
+            <h2>Koci Rzut za 3 Punkty 🏀</h2>
+            <p>Traf piłką do kosza, żeby odblokować wiadomość! (Kliknij w boisko lub naciśnij Spację)</p>
+
+            <div class="game-wrapper">
+                <div class="score-board">Wynik: <span id="score">0</span></div>
+                <canvas id="gameCanvas" width="350" height="400"></canvas>
+                <div id="wishMessage" class="wish-box hidden">
+                    <!-- TUTAJ MOŻESZ DOSTOSOWAĆ WIADOMOŚĆ -->
+                    🏀 <strong>Odblokowane!</strong><br>
+                    Samych celnych trójek na parkiecie, bezawaryjnej Astry i samych sztosowych nut na słuchawkach!
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 3: CORSA CAR AUDIO -->
+        <section class="section music-section">
+            <h2>Astra Car Audio 🔊</h2>
+            <p>Oficjalna playlista na trasy:</p>
+            <div class="radio-box">
+                <div class="car-photo-frame">
+                    <img src="corsa.jpeg" alt="Opel Astra w akcji">
+                    <span class="photo-caption">ASTRAMOBIL • POJAZD BOJOWY W GOTOWOŚCI</span>
+                </div>
+                <div class="radio-screen">
+                    <span class="rec-dot">●</span> FM 2115.0 MHz • <span id="trackTitle">Tymek - Język ciała</span>
+                </div>
+                <div class="playlist-buttons">
+                    <button class="track-btn active" data-title="Tymek - Język ciała"
+                        data-yt="https://youtu.be/pImrABc4s58">1. Tymek - Język ciała</button>
+                    <button class="track-btn" data-title="Tymek - Rainman" data-yt="https://youtu.be/VFDAwVB6u54">2.
+                        Tymek - Rainman</button>
+                    <button class="track-btn" data-title="White2115 - California"
+                        data-yt="https://youtu.be/1WBFpkEBnN4">3. White2115 - California</button>
+                    <button class="track-btn" data-title="White2115 - Za tych co nie mogą"
+                        data-yt="https://youtu.be/Eu498bXJ9vI">4. White2115 - Za tych co nie mogą</button>
+                    <button class="track-btn" data-title="Bedoes2115 - 1998" data-yt="https://youtu.be/cpmWu9n7LaM">5.
+                        Bedoes2115 - 1998</button>
+                    <button class="track-btn" data-title="Bedoes2115 - Smoki" data-yt="https://youtu.be/6cnBfgxGe84">6.
+                        Bedoes2115 - Smoki</button>
+                </div>
+                <a id="ytLink" href="https://youtu.be/pImrABc4s58" target="_blank" rel="noopener noreferrer"
+                    class="play-yt-btn">Odpal na YouTube ▶</a>
+            </div>
+        </section>
+
+        <!-- SEKCJA 4: GENERATOR WRÓŻB NA 2027 -->
+        <section class="section fortune-section">
+            <h2>Wróżba na 2027 🔮</h2>
+            <button id="fortuneBtn" class="main-btn">Wylosuj swój vibe</button>
+            <div id="fortuneResult" class="fortune-box">Kliknij przycisk powyżej...</div>
+        </section>
+
+        <section class="section highlights-section">
+            <h2>Highlights & Polaroidy 📸</h2>
+            <p class="hint">Kilka dodatkowych kadrów poza główną kartą</p>
+            <div class="polaroid-grid">
+                <figure class="polaroid tilt-left">
+                    <img src="ola2.jpg" alt="Kadr 1">
+                    <figcaption>Ola na wodzie</figcaption>
+                </figure>
+                <figure class="polaroid tilt-right">
+                    <img src="ola3.jpeg" alt="Kadr 2">
+                    <figcaption>Ola syrenka</figcaption>
+                </figure>
+                <figure class="polaroid tilt-left">
+                    <img src="ola4.jpeg" alt="Kadr 3">
+                    <figcaption>OLA JEDZIEEEE</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- SEKCJA 5: KOTY -->
+        <section class="section cats-section">
+            <h2>Koci Sztab Szkoleniowy 🐱</h2>
+            <p class="hint">Najważniejsi kibice i doradcy taktyczni</p>
+            <div class="cats-grid">
+                <figure class="cat-card">
+                    <img src="klusek.jpg" alt="Kot 1">
+                    <figcaption>Asystent trenera #1</figcaption>
+                </figure>
+                <figure class="cat-card">
+                    <img src="czarnuch.jpg" alt="Kot 2">
+                    <figcaption>Specjalista od drzemek</figcaption>
+                </figure>
+                <!-- Jeśli masz więcej zdjęć kotów, dopisz kolejny blok <figure class="cat-card"> -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        zrobił adrianoo, pozdrooo
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
