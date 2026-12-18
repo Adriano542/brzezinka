@@ -22,7 +22,6 @@ body {
     overflow-x: clip;
 }
 
-/* NAGŁÓWEK */
 .hero {
     padding: 50px 20px 30px;
     background: radial-gradient(circle at top, var(--lakers-purple), transparent 70%);
@@ -97,7 +96,6 @@ h2 {
     margin-bottom: 20px;
 }
 
-/* KARTA NBA 3D */
 .card-container {
     width: 280px;
     height: 390px;
@@ -230,7 +228,6 @@ h2 {
     color: #e2d8f0;
 }
 
-/* GIERKA CANVAS */
 .game-wrapper {
     margin-top: 15px;
 }
@@ -264,7 +261,6 @@ canvas {
     display: none;
 }
 
-/* RADIO / MUZYKA + ZDJĘCIE AUTA */
 .radio-box {
     margin-top: 15px;
 }
@@ -362,7 +358,6 @@ canvas {
     transform: scale(0.97);
 }
 
-/* WRÓŻBY */
 .fortune-box {
     margin-top: 18px;
     padding: 15px;
@@ -380,7 +375,6 @@ canvas {
     animation: fortunePop 0.32s ease;
 }
 
-/* GALERIA KOTÓW */
 .cats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -421,7 +415,6 @@ canvas {
     color: #f3ebff;
 }
 
-/* POLAROIDY */
 .polaroid-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
