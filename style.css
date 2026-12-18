@@ -19,9 +19,9 @@ body {
     line-height: 1.6;
     text-align: center;
     padding-bottom: 40px;
-    overflow-x: clip;
 }
 
+/* NAGŁÓWEK */
 .hero {
     padding: 50px 20px 30px;
     background: radial-gradient(circle at top, var(--lakers-purple), transparent 70%);
@@ -72,14 +72,6 @@ h1 {
     border-radius: 16px;
     padding: 25px 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.section.is-visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 h2 {
@@ -96,6 +88,7 @@ h2 {
     margin-bottom: 20px;
 }
 
+/* KARTA NBA 3D */
 .card-container {
     width: 280px;
     height: 390px;
@@ -129,10 +122,6 @@ h2 {
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-}
-
-.card-container:not(.flipped) .card-front {
-    animation: cardGlow 3.2s ease-in-out infinite;
 }
 
 .card-back {
@@ -228,6 +217,7 @@ h2 {
     color: #e2d8f0;
 }
 
+/* GIERKA CANVAS */
 .game-wrapper {
     margin-top: 15px;
 }
@@ -261,6 +251,7 @@ canvas {
     display: none;
 }
 
+/* RADIO / MUZYKA + ZDJĘCIE AUTA */
 .radio-box {
     margin-top: 15px;
 }
@@ -352,12 +343,7 @@ canvas {
     transform: scale(1.05);
 }
 
-.track-btn:active,
-.main-btn:active,
-.play-yt-btn:active {
-    transform: scale(0.97);
-}
-
+/* WRÓŻBY */
 .fortune-box {
     margin-top: 18px;
     padding: 15px;
@@ -371,10 +357,7 @@ canvas {
     justify-content: center;
 }
 
-.fortune-box.is-animating {
-    animation: fortunePop 0.32s ease;
-}
-
+/* GALERIA KOTÓW */
 .cats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -388,12 +371,6 @@ canvas {
     border-radius: 10px;
     overflow: hidden;
     text-align: center;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.cat-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--lakers-gold);
 }
 
 .cat-card img {
@@ -401,11 +378,6 @@ canvas {
     height: 150px;
     object-fit: cover;
     display: block;
-    transition: transform 0.3s ease;
-}
-
-.cat-card:hover img {
-    transform: scale(1.06);
 }
 
 .cat-card figcaption {
@@ -413,6 +385,21 @@ canvas {
     font-size: 0.78rem;
     font-weight: 600;
     color: #f3ebff;
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #8f7ba8;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
 }
 
 .polaroid-grid {
@@ -440,7 +427,6 @@ canvas {
     object-position: 50% 20%;
     border-radius: 4px;
     display: block;
-    transition: transform 0.3s ease;
 }
 
 .polaroid figcaption {
@@ -463,16 +449,6 @@ canvas {
     transform: rotate(0deg) scale(1.03);
 }
 
-.polaroid:hover img {
-    transform: scale(1.05);
-}
-
-footer {
-    margin-top: 40px;
-    font-size: 0.8rem;
-    color: #8f7ba8;
-}
-
 @media (max-width: 540px) {
     .section {
         padding: 20px 14px;
@@ -490,49 +466,5 @@ footer {
     .tilt-left,
     .tilt-right {
         transform: none;
-    }
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-@keyframes popIn {
-    0% { transform: scale(0.8); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes cardGlow {
-    0%, 100% {
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 0 rgba(253, 185, 39, 0);
-    }
-    50% {
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 22px rgba(253, 185, 39, 0.28);
-    }
-}
-
-@keyframes fortunePop {
-    0% {
-        opacity: 0;
-        transform: translateY(6px) scale(0.97);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .section,
-    .card-container:not(.flipped) .card-front,
-    .fortune-box.is-animating,
-    .polaroid,
-    .polaroid img,
-    .cat-card,
-    .cat-card img {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
     }
 }
