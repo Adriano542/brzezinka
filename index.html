@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OLA strona</title>
+    <title>Lakers Edition | OLA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;800&display=swap"
@@ -16,18 +16,21 @@
 
     <header class="hero">
         <div class="badge">Edycja Specjalna</div>
+        <!-- TUTAJ WPISZ IMIĘ KOLEŻANKI ZAMIAST [IMIĘ] -->
         <h1>Siema, <span class="gold">OLA</span>!</h1>
         <p class="subtitle">No elo elo, to prezent dla Oli</p>
     </header>
 
     <main class="container">
 
-        
+        <!-- SEKCJA 1: INTERAKTYWNA KARTA NBA -->
         <section class="section card-section">
             <h2>Twój Profil MVP</h2>
             <p class="hint">(Kliknij kartę, żeby ją obrócić)</p>
+
             <div class="card-container" id="nbaCard">
                 <div class="card-inner">
+                    <!-- PRZÓD KARTY -->
                     <div class="card-front">
                         <div class="card-top">
                             <span class="team">LOS ANGELES LAKERS</span>
@@ -37,12 +40,14 @@
                             <img src="ola1.jpeg" alt="Nasza MVP">
                         </div>
                         <div class="player-info">
+                            <!-- TUTAJ WPISZ IMIĘ / KSYWKĘ -->
                             <h3>JOLA KRAN</h3>
                             <p class="position">Pozycja: Rozgrywająca & Kierowca Astry</p>
                         </div>
                         <div class="card-footer">ROOKIE OF THE YEAR • 2026</div>
                     </div>
 
+                    <!-- TYŁ KARTY -->
                     <div class="card-back">
                         <h3>STATYSTYKI SEZONU</h3>
                         <ul class="stats-list">
@@ -60,6 +65,7 @@
             </div>
         </section>
 
+        <!-- SEKCJA 2: MINI GIERKA - RZUT DO KOSZA -->
         <section class="section game-section">
             <h2>Koci Rzut za 3 Punkty 🏀</h2>
             <p>Traf piłką do kosza, żeby odblokować wiadomość! (Kliknij w boisko lub naciśnij Spację)</p>
@@ -68,12 +74,14 @@
                 <div class="score-board">Wynik: <span id="score">0</span></div>
                 <canvas id="gameCanvas" width="350" height="400"></canvas>
                 <div id="wishMessage" class="wish-box hidden">
+                    <!-- TUTAJ MOŻESZ DOSTOSOWAĆ WIADOMOŚĆ -->
                     🏀 <strong>Odblokowane!</strong><br>
-                    Samych celnych trójek na parkiecie, bezawaryjnej Astry i merry christmaas jooooł!
+                    Samych celnych trójek na parkiecie, bezawaryjnej Astry i samych sztosowych nut na słuchawkach!
                 </div>
             </div>
         </section>
 
+        <!-- SEKCJA 3: CORSA CAR AUDIO -->
         <section class="section music-section">
             <h2>Astra Car Audio 🔊</h2>
             <p>Oficjalna playlista na trasy:</p>
@@ -104,6 +112,7 @@
             </div>
         </section>
 
+        <!-- SEKCJA 4: GENERATOR WRÓŻB NA 2027 -->
         <section class="section fortune-section">
             <h2>Wróżba na 2027 🔮</h2>
             <button id="fortuneBtn" class="main-btn">Wylosuj swój vibe</button>
@@ -112,7 +121,7 @@
 
         <section class="section highlights-section">
             <h2>Highlights & Polaroidy 📸</h2>
-            <p class="hint">Pare fotek Oli jeszcze o tutaj</p>
+            <p class="hint">Kilka dodatkowych kadrów poza główną kartą</p>
             <div class="polaroid-grid">
                 <figure class="polaroid tilt-left">
                     <img src="ola2.jpg" alt="Kadr 1">
@@ -129,6 +138,7 @@
             </div>
         </section>
 
+        <!-- SEKCJA 5: KOTY -->
         <section class="section cats-section">
             <h2>Koci Sztab Szkoleniowy 🐱</h2>
             <p class="hint">Najważniejsi kibice i doradcy taktyczni</p>
