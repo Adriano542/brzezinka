@@ -23,8 +23,8 @@ const fortunes = [
     "🚗 Zero mandatów i zawsze wolne miejsce parkingowe dla Opelka",
     "🏀 W 2027 Twoja skuteczność rzutów za 3 punkty przebije rekordy NBA",
     "🐱 Spotkasz na swojej drodze wyjątkowo przyjaznego kota, który da się pogłaskać",
-    "🎧 Bilet w pierwszym rzędzie na zajebisty koncert Łajciora, Bediego albo Tymka",
-    "🔥 W trasie Astrą wjedzie pełny skład 2115 – łącznie z Bedoesem na głośnikach",
+    "📝 Na maturze trafisz dokładnie na temat, który przejrzałaś „tak tylko na wszelki wypadek” dzień wcześniej o 23:00.",
+    "🔥 Wrócisz z Łódź Summer Festival z głosem zdartym tak, że przez dwa dni Astra będzie głośniejsza od Ciebie.",
     "💜💛 Lakersi zdobędą mistrzostwo, a Ty zgarniesz najlepszy koszykarski merch",
     "⛽ Paliwo do Astry będzie magicznie wolniej schodzić."
 ];
