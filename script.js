@@ -4,7 +4,7 @@ nbaCard.addEventListener('click', () => {
     nbaCard.classList.toggle('flipped');
 });
 
-// 2. CORSA CAR AUDIO (PLAYLISTA + PRZYCISK DO YOUTUBE)
+// 2. ASTRA CAR AUDIO (PLAYLISTA + PRZYCISK DO YOUTUBE)
 const trackButtons = document.querySelectorAll('.track-btn');
 const trackTitle = document.getElementById('trackTitle');
 const ytLink = document.getElementById('ytLink');
@@ -20,13 +20,13 @@ trackButtons.forEach(btn => {
 
 // 3. GENERATOR WRÓŻB NA 2027
 const fortunes = [
-    "🚗 Zero mandatów i zawsze wolne miejsce parkingowe dla Twojej Corsy!",
-    "🏀 W 2027 Twoja skuteczność rzutów za 3 punkty przebije rekordy NBA.",
-    "🐱 Spotkasz na swojej drodze wyjątkowo przyjaznego kota, który da się pogłaskać.",
-    "🎧 Bilet w pierwszym rzędzie na koncert White'a2115 albo Tymka już na Ciebie czeka!",
-    "🔥 W trasie Corsą wjedzie pełny skład 2115 – łącznie z Bedoesem na głośnikach.",
-    "💜💛 Lakersi zdobędą mistrzostwo, a Ty zgarniesz najlepszy koszykarski merch!",
-    "⛽ Paliwo do Corsy magicznie będzie wolniej schodzić podczas nocnych przejażdżek."
+    "🚗 Zero mandatów i zawsze wolne miejsce parkingowe dla Opelka",
+    "🏀 W 2027 Twoja skuteczność rzutów za 3 punkty przebije rekordy NBA",
+    "🐱 Spotkasz na swojej drodze wyjątkowo przyjaznego kota, który da się pogłaskać",
+    "🎧 Bilet w pierwszym rzędzie na zajebisty koncert Łajciora, Bediego albo Tymka",
+    "🔥 W trasie Astrą wjedzie pełny skład 2115 – łącznie z Bedoesem na głośnikach",
+    "💜💛 Lakersi zdobędą mistrzostwo, a Ty zgarniesz najlepszy koszykarski merch",
+    "⛽ Paliwo do Astry będzie magicznie wolniej schodzić."
 ];
 
 const fortuneBtn = document.getElementById('fortuneBtn');
@@ -87,18 +87,15 @@ window.addEventListener('keydown', (e) => {
 });
 
 function update() {
-    // Ruch kosza
     hoop.x += hoop.speed * hoop.dir;
     if (hoop.x + hoop.width > canvas.width - 20 || hoop.x < 20) {
         hoop.dir *= -1;
     }
 
-    // Ruch piłki
     if (ball.isShooting) {
         ball.y += ball.vy;
-        ball.vy += 0.25; // grawitacja
+        ball.vy += 0.25;
 
-        // Sprawdzanie trafienia (gdy piłka spada w okolicach obręczy)
         if (
             ball.vy > 0 &&
             ball.y >= hoop.y - 5 &&
@@ -114,7 +111,6 @@ function update() {
             resetBall();
         }
 
-        // Reset jeśli piłka spadnie na dół
         if (ball.y > canvas.height + 30) {
             resetBall();
         }
@@ -124,19 +120,16 @@ function update() {
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Tablica za koszem
     ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
     ctx.fillRect(hoop.x - 10, hoop.y - 45, hoop.width + 20, 50);
     ctx.strokeStyle = '#FDB927';
     ctx.lineWidth = 2;
     ctx.strokeRect(hoop.x - 10, hoop.y - 45, hoop.width + 20, 50);
 
-    // Kot siedzący na tablicy kosza
     ctx.font = '28px Arial';
     ctx.textAlign = 'center';
     ctx.fillText('🐱', hoop.x + hoop.width / 2, hoop.y - 48);
 
-    // Siatka
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
     ctx.beginPath();
     ctx.moveTo(hoop.x + 5, hoop.y + 5);
@@ -145,11 +138,9 @@ function draw() {
     ctx.lineTo(hoop.x + hoop.width - 5, hoop.y + 5);
     ctx.stroke();
 
-    // Obręcz
     ctx.fillStyle = '#ff6b00';
     ctx.fillRect(hoop.x, hoop.y, hoop.width, hoop.height);
 
-    // Piłka do kosza
     ctx.font = '34px Arial';
     ctx.fillText('🏀', ball.x, ball.y + 12);
 }
