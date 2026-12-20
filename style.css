@@ -197,6 +197,14 @@ h2 {
     color: var(--lakers-gold);
 }
 
+.stats-list .infinity-val {
+    display: inline-block;
+    font-size: 1.65em;
+    line-height: 0.7;
+    vertical-align: middle;
+    color: var(--lakers-gold);
+}
+
 .scouting-report {
     font-size: 0.8rem;
     background: rgba(0,0,0,0.3);
