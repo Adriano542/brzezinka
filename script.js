@@ -43,6 +43,15 @@ const ctx = canvas.getContext('2d');
 const scoreEl = document.getElementById('score');
 const wishMessage = document.getElementById('wishMessage');
 
+// Zdjęcie kota nad koszem (podmień nazwę pliku na właściwą)
+const hoopCatImg = new Image();
+hoopCatImg.src = 'klusek.jpg';
+let hoopCatLoaded = false;
+
+hoopCatImg.onload = () => {
+    hoopCatLoaded = true;
+};
+
 let score = 0;
 
 // Kosz (rusza się na boki)
@@ -86,6 +95,30 @@ window.addEventListener('keydown', (e) => {
     }
 });
 
+function drawCatAboveHoop(x, y, size = 40) {
+    if (!hoopCatLoaded) {
+        ctx.font = '28px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('🐱', x, y + 10);
+        return;
+    }
+
+    const radius = size / 2;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(hoopCatImg, x - radius, y - radius, size, size);
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#FDB927';
+    ctx.stroke();
+}
+
 function update() {
     hoop.x += hoop.speed * hoop.dir;
     if (hoop.x + hoop.width > canvas.width - 20 || hoop.x < 20) {
@@ -120,16 +153,17 @@ function update() {
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // Tablica
     ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
     ctx.fillRect(hoop.x - 10, hoop.y - 45, hoop.width + 20, 50);
     ctx.strokeStyle = '#FDB927';
     ctx.lineWidth = 2;
     ctx.strokeRect(hoop.x - 10, hoop.y - 45, hoop.width + 20, 50);
 
-    ctx.font = '28px Arial';
-    ctx.textAlign = 'center';
-    ctx.fillText('🐱', hoop.x + hoop.width / 2, hoop.y - 48);
+    // Zdjęcie kota nad koszem
+    drawCatAboveHoop(hoop.x + hoop.width / 2, hoop.y - 66, 40);
 
+    // Siatka
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
     ctx.beginPath();
     ctx.moveTo(hoop.x + 5, hoop.y + 5);
@@ -138,10 +172,13 @@ function draw() {
     ctx.lineTo(hoop.x + hoop.width - 5, hoop.y + 5);
     ctx.stroke();
 
+    // Obręcz
     ctx.fillStyle = '#ff6b00';
     ctx.fillRect(hoop.x, hoop.y, hoop.width, hoop.height);
 
+    // Piłka
     ctx.font = '34px Arial';
+    ctx.textAlign = 'center';
     ctx.fillText('🏀', ball.x, ball.y + 12);
 }
 
