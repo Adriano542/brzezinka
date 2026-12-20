@@ -1,10 +1,10 @@
-// 1. OBRACANIE KARTY NBA
+
 const nbaCard = document.getElementById('nbaCard');
 nbaCard.addEventListener('click', () => {
     nbaCard.classList.toggle('flipped');
 });
 
-// 2. ASTRA CAR AUDIO (PLAYLISTA + PRZYCISK DO YOUTUBE)
+
 const trackButtons = document.querySelectorAll('.track-btn');
 const trackTitle = document.getElementById('trackTitle');
 const ytLink = document.getElementById('ytLink');
@@ -18,7 +18,7 @@ trackButtons.forEach(btn => {
     });
 });
 
-// 3. GENERATOR WRÓŻB NA 2027
+
 const fortunes = [
     "🚗 Zero awarii Opelka i zawsze wolne miejsce parkingowe",
     "🏀 W 2027 Twoja skuteczność rzutów za 3 punkty przebije rekordy NBA",
@@ -37,7 +37,7 @@ fortuneBtn.addEventListener('click', () => {
     fortuneResult.textContent = fortunes[randomIndex];
 });
 
-// 4. MINI-GIERKA: KOCI RZUT DO KOSZA
+
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const scoreEl = document.getElementById('score');
@@ -45,7 +45,7 @@ const wishMessage = document.getElementById('wishMessage');
 
 let score = 0;
 
-// Kosz (rusza się na boki)
+
 const hoop = {
     x: 135,
     y: 80,
@@ -55,7 +55,7 @@ const hoop = {
     dir: 1
 };
 
-// Piłka
+
 const ball = {
     x: canvas.width / 2,
     y: 340,
@@ -120,14 +120,14 @@ function update() {
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Tablica
+    
     ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
     ctx.fillRect(hoop.x - 10, hoop.y - 45, hoop.width + 20, 50);
     ctx.strokeStyle = '#FDB927';
     ctx.lineWidth = 2;
     ctx.strokeRect(hoop.x - 10, hoop.y - 45, hoop.width + 20, 50);
 
-    // Siatka
+    
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
     ctx.beginPath();
     ctx.moveTo(hoop.x + 5, hoop.y + 5);
@@ -136,11 +136,11 @@ function draw() {
     ctx.lineTo(hoop.x + hoop.width - 5, hoop.y + 5);
     ctx.stroke();
 
-    // Obręcz
+    
     ctx.fillStyle = '#ff6b00';
     ctx.fillRect(hoop.x, hoop.y, hoop.width, hoop.height);
 
-    // Piłka
+    
     ctx.font = '34px Arial';
     ctx.textAlign = 'center';
     ctx.fillText('🏀', ball.x, ball.y + 12);
