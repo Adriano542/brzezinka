@@ -20,13 +20,13 @@ trackButtons.forEach(btn => {
 
 // 3. GENERATOR WRÓŻB NA 2027
 const fortunes = [
-    "🚗 Zero mandatów i zawsze wolne miejsce parkingowe dla Opelka",
+    "🚗 Zero awarii Opelka i zawsze wolne miejsce parkingowe",
     "🏀 W 2027 Twoja skuteczność rzutów za 3 punkty przebije rekordy NBA",
     "🐱 Spotkasz na swojej drodze wyjątkowo przyjaznego kota, który da się pogłaskać",
-    "📝 Na maturze trafisz dokładnie na temat, który przejrzałaś „tak tylko na wszelki wypadek” dzień wcześniej o 23:00.",
-    "🔥 Wrócisz z Łódź Summer Festival z głosem zdartym tak, że przez dwa dni Astra będzie głośniejsza od Ciebie.",
-    "💜💛 Lakersi zdobędą mistrzostwo, a Ty zgarniesz najlepszy koszykarski merch",
-    "⛽ Paliwo do Astry będzie magicznie wolniej schodzić."
+    "📝 Na maturze trafisz dokładnie na temat, który przejrzałaś „tak tylko na wszelki wypadek” dzień wcześniej o 23:00",
+    "🔥 Wrócisz z Łódź Summer Festival z głosem zdartym tak, że przez dwa dni Astra będzie głośniejsza od Ciebie",
+    "💜💛 Lakersi wygrają ważny mecz w końcówce i nie dostaniesz przy tym palpitacji",
+    "⛽ Paliwo do Astry będzie magicznie wolniej schodzić"
 ];
 
 const fortuneBtn = document.getElementById('fortuneBtn');
